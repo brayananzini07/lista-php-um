@@ -1,6 +1,13 @@
 <?php
-function inverterTexto($texto) 
+function inverterTexto($texto)
 {
     $textoInvertido = strrev($texto);
     return $textoInvertido;
 }
+
+$texto = "Empresa de Tecnologia";
+
+echo "Texto original: " . $texto . "<br>";
+echo "Texto invertido: " . inverterTexto($texto) . "<br>";
+echo "Quantidade de caracteres: " . strlen($texto);
+?>
