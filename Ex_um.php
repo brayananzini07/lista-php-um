@@ -7,7 +7,7 @@ function calcularFormula($x, $y)
         return "Não é possível realizar a divisão por zero.";
     }
 
-    $resultado = pow($x, 2) + pow($y, 2)) / ($x + $y);
+    $resultado = pow($x, 2) + pow($y, 2) / ($x + $y);
 
     return $resultado;
 }
