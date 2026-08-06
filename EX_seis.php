@@ -1,49 +1,29 @@
 <?php
 
-function converterTemperatura($valor, $origem, $destino){
-    if ($origem == "C" && $destino == "F"){
-        $resultado = ($valor * 9/5) + 32;
-    }
+function converterTemperatura(float $valor, string $origem, string $destino): float
+{
+    $origem = strtoupper($origem);
+    $destino = strtoupper($destino);
 
-    elseif ($origem == "C" && $destino == "K"){
-        $resultado = $valor + 273.15;
-    }
+    $celsius = match ($origem) {
+        'C' => $valor,
+        'F' => ($valor - 32) * 5 / 9,
+        'K' => $valor - 273.15,
+        default => throw new InvalidArgumentException("Escala de origem inválida")
+    };
 
-    elseif ($origem == "F" && $destino == "C"){
-        $resultado = ($valor -32) * 5/9;
-    }
-
-    elseif ($origem == "F" && $destino == "K"){
-        $resultado = (($valor - 32) * 5/9);
-    }
-
-    elseif ($origem == "K" && $destino == "C"){
-        $resultado = $valor - 273.15;
-    }
-
-    elseif ($origem == "K" && $destino == "F"){
-        $resultado = (($valor - 273.15) * 9/5) + 32; 
-    }
-
-    elseif ($origem == $destino){
-        $resultado = $valor;
-    }
-
-    else{
-        return "Escala inválida.";
-    }
-
-    return $resultado;
+    return match ($destino) {
+        'C' => $celsius,
+        'F' => ($celsius * 9 / 5) + 32,
+        'K' => $celsius + 273.15,
+        default => throw new InvalidArgumentException("Escala de destino inválida")
+    };
 }
 
-$valor = 30;
-$origem = "C";
-$destino = "F";
+$valor = 50;
+$origem = 'F';
+$destino = 'C';
 
-$resultado = converterTemperatura($valor, $origem, $destino);
-
-echo "Valor: $valor °$origem <br>";
-echo "Converter para: °$destino <br>";
-echo "Resultado: $resultado °$destino"; 
+echo converterTemperatura($valor, $origem, $destino);
 
 ?>
